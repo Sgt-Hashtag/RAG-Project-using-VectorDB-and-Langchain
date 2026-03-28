@@ -7,7 +7,7 @@ from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain.chains import create_retrieval_chain
 from langchain_objectbox.vectorstores import ObjectBox
 from langchain_core.prompts import ChatPromptTemplate
-from utils import groq_llm, huggingface_instruct_embedding
+from utils import groq_llm, embedding
 
 # --- Configuration ---
 DB_PATH = "../objectbox"
@@ -36,7 +36,7 @@ prompt = ChatPromptTemplate.from_template(
 @st.cache_resource
 def get_embeddings():
     """Caches the embedding model to ensure consistency between indexing and querying."""
-    return huggingface_instruct_embedding()
+    return embedding
 
 def vector_embedding():
     embeddings = get_embeddings()
